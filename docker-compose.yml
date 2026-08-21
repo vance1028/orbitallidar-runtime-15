@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: orbital
+      POSTGRES_PASSWORD: orbital
+      POSTGRES_DB: orbital_lidar_control
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U orbital -d orbital_lidar_control"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+    volumes:
+      - orbital-postgres:/var/lib/postgresql/data
+
+volumes:
+  orbital-postgres:
